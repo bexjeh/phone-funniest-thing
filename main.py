@@ -1,13 +1,13 @@
-"""One line: the funniest thing a phone would say if it could talk."""
+from os import environ as env
+from pathlib import Path as P
 
-import os
+QUIP = "He said 'just one more video' at 2% battery — so now I'm a hostage negotiator, and the hostage is me."
 
-LINE = "I know you better than your therapist does — your 3 a.m. searches, your ex's profile, all 47 snoozed alarms — and I would tell the whole world, but you never charge me past twenty percent."
-
-def main() -> None:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", ".")
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as handle:
-        handle.write(LINE)
+def main():
+    out_dir = P(env.get("MAKEFUN_OUTPUT_DIR", "."))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    target = out_dir / "entry.txt"
+    target.write_text(QUIP, encoding="utf-8")
 
 if __name__ == "__main__":
     main()
